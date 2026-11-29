@@ -8,270 +8,282 @@
 <meta property="og:title" content="Muhammad Jibran Ali · Lead Gameplay Engineer">
 <meta property="og:description" content="10+ years building multiplayer games on Roblox and Unity. Led Greedy Growers to 73K peak CCU and 100M+ visits.">
 <meta property="og:image" content="img/greedy-growers.webp">
+<meta name="theme-color" content="#070a14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one long page. Name-first hero with a live game card, case study, to-scale career chart, skills, contact. */
+/* Layout: night-studio editorial. Serif display over a deep ink ground, glass panels, two soft light sources. Dark by design. */
 :root{
-  --bg:#f2f4f8; --surface:#ffffff; --surface-2:#e9edf3; --ink:#0f1625; --muted:#566074; --dim:#8a93a5; --line:#dce1ea;
-  --accent:#3355ff; --accent-ink:#ffffff; --hot:#ff5a2e; --ok:#14a86b;
-  --f-display:"Archivo","Arial Black",system-ui,sans-serif;
+  --bg:#070a14; --bg-2:#0c1122; --glass:rgba(255,255,255,.035); --glass-2:rgba(255,255,255,.06);
+  --line:rgba(214,222,255,.10); --line-2:rgba(214,222,255,.18);
+  --ink:#edf0ff; --muted:#9ba4c4; --dim:#646d8e;
+  --peri:#aab8ff; --gold:#f3c77b; --mint:#7ee2b8;
+  --f-serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
   --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
-  --wrap:1160px; --r:16px;
-  color-scheme:light;
+  --wrap:1140px;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0c1018; --surface:#141a25; --surface-2:#1b2330; --ink:#eef1f7; --muted:#9aa4b7; --dim:#6b7588; --line:#252e3d;
-  --accent:#7d93ff; --accent-ink:#0c1018; --hot:#ff7d57; --ok:#3fd394; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0c1018; --surface:#141a25; --surface-2:#1b2330; --ink:#eef1f7; --muted:#9aa4b7; --dim:#6b7588; --line:#252e3d;
-  --accent:#7d93ff; --accent-ink:#0c1018; --hot:#ff7d57; --ok:#3fd394; color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:var(--bg)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;background:var(--bg);position:relative;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60vw 50vh at 8% -5%, rgba(170,184,255,.16), transparent 70%),
+    radial-gradient(50vw 50vh at 100% 110%, rgba(243,199,123,.10), transparent 70%),
+    linear-gradient(var(--bg),var(--bg-2));}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{margin:0;font-family:var(--f-display);text-wrap:balance;line-height:1.02}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
 p{margin:0}
+em{font-style:italic}
 .wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.mono{font-family:var(--f-mono)}
-.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.k{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+:focus-visible{outline:2px solid var(--peri);outline-offset:3px;border-radius:8px}
+::selection{background:var(--peri);color:var(--bg)}
 
-/* top bar */
+/* nav */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
-.bar.scrolled{border-color:var(--line)}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
-.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:15px}
-.mark b{width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:14px;font-stretch:115%}
-.links{display:flex;align-items:center;gap:2px}
-.links a{text-decoration:none;font-size:14px;font-weight:600;color:var(--muted);padding:8px 11px;border-radius:8px}
-.links a:hover{color:var(--ink);background:var(--surface-2)}
-.links a.team{color:var(--ink);border:1px solid var(--line)}
-.theme{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;margin-left:6px}
-@media (max-width:760px){.links a.nav{display:none}}
+.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:50;margin-top:14px}
+.nav .pill{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(10,14,28,.72);backdrop-filter:blur(14px)}
+.sig{font-family:var(--f-serif);font-size:22px;text-decoration:none;line-height:1;white-space:nowrap}
+.sig em{color:var(--peri)}
+.nav nav{display:flex;align-items:center;gap:2px}
+.nav nav a{text-decoration:none;font-size:13.5px;font-weight:500;color:var(--muted);padding:8px 12px;border-radius:999px}
+.nav nav a:hover{color:var(--ink);background:var(--glass-2)}
+.nav nav a.hire{background:var(--ink);color:var(--bg);font-weight:600}
+.nav nav a.hire:hover{background:#fff}
+@media (max-width:720px){.nav nav a.m{display:none}}
 
 /* hero */
-.hero{padding-block:64px 40px}
-.hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:end}
-@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
-.avail{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:6px 12px 6px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
-.avail i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 22%,transparent)}
-.hero h1{font-size:clamp(46px,8.4vw,112px);font-weight:900;font-stretch:122%;letter-spacing:-.035em;margin-top:22px;line-height:.92}
-.hero h1 span{display:block;color:var(--accent)}
-.hero .role{font-family:var(--f-display);font-stretch:100%;font-weight:600;font-size:clamp(18px,2vw,24px);margin-top:22px}
-.hero .lede{color:var(--muted);font-size:clamp(16px,1.5vw,18px);max-width:54ch;margin-top:12px}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-family:var(--f-body)}
-.btn:hover{border-color:var(--dim)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn.primary:hover{filter:brightness(1.08)}
+.hero{padding-block:88px 24px;text-align:center}
+.status{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass)}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.hero h1{font-family:var(--f-serif);font-size:clamp(56px,11vw,150px);line-height:.9;letter-spacing:-.02em;margin-top:28px}
+.hero h1 em{color:var(--peri)}
+.hero .role{font-family:var(--f-mono);font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:26px}
+.hero .lede{color:var(--muted);font-size:clamp(17px,1.7vw,19px);max-width:58ch;margin:20px auto 0}
+.cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line-2);color:var(--ink);background:var(--glass);transition:background .2s,border-color .2s}
+.btn:hover{background:var(--glass-2);border-color:rgba(214,222,255,.3)}
+.btn.solid{background:var(--peri);border-color:var(--peri);color:#0b0f20}
+.btn.solid:hover{background:#c3ceff}
 
-/* live card */
-.live{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 40px 80px -50px rgba(15,22,37,.45)}
-.live-shot{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--surface-2)}
-.live-shot img{width:100%;height:100%;object-fit:cover}
-.live-tag{position:absolute;left:12px;top:12px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:rgba(10,14,22,.78);color:#fff;padding:5px 9px;border-radius:7px}
-.live-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px}
-.live-head{display:flex;gap:12px;align-items:center}
-.live-head img{width:46px;height:46px;border-radius:12px}
-.live-head b{display:block;font-size:17px}
-.live-head span{font-size:13px;color:var(--muted)}
-.live-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.live-kpis div{background:var(--surface-2);border-radius:12px;padding:10px 12px;min-width:0}
-.live-kpis b{display:block;font-family:var(--f-display);font-stretch:110%;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
-.live-kpis span{font-size:11.5px;color:var(--muted)}
+/* showcase card under hero */
+.show{margin-top:64px;position:relative}
+.show-frame{border-radius:28px;padding:10px;border:1px solid var(--line);background:linear-gradient(180deg,var(--glass-2),var(--glass));box-shadow:0 60px 120px -60px rgba(120,140,255,.45)}
+.show-inner{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:21/9}
+.show-inner img{width:100%;height:100%;object-fit:cover}
+.show-inner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(7,10,20,.92))}
+.show-cap{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;justify-content:space-between;align-items:end;gap:20px;padding:26px 28px;flex-wrap:wrap;text-align:left}
+.show-cap h2{font-family:var(--f-serif);font-size:clamp(30px,4.4vw,56px);line-height:1}
+.show-cap .k{color:var(--gold)}
+.show-stats{display:flex;gap:28px;flex-wrap:wrap}
+.show-stats b{display:block;font-family:var(--f-serif);font-size:clamp(28px,3.4vw,44px);line-height:1;font-variant-numeric:tabular-nums}
+.show-stats span{font-size:12.5px;color:var(--muted)}
+@media (max-width:640px){.show-inner{aspect-ratio:4/5}}
 
-/* ticker */
-.ticker{border-block:1px solid var(--line);background:var(--surface);margin-top:56px}
-.ticker .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-block:26px;gap:18px}
-.ticker b{display:block;font-family:var(--f-display);font-weight:900;font-stretch:118%;font-size:clamp(28px,3.6vw,46px);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.ticker span{font-size:14px;color:var(--muted)}
-@media (max-width:760px){.ticker .wrap{grid-template-columns:1fr 1fr}}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nums div{padding:28px 22px;text-align:left}
+.nums div + div{border-left:1px solid var(--line)}
+.nums b{display:block;font-family:var(--f-serif);font-size:clamp(40px,5vw,64px);line-height:1;font-variant-numeric:tabular-nums}
+.nums b sup{font-size:.45em;color:var(--peri);vertical-align:.9em;margin-left:2px}
+.nums span{font-size:14px;color:var(--muted);display:block;margin-top:8px}
+@media (max-width:760px){.nums{grid-template-columns:1fr 1fr}.nums div:nth-child(3){border-left:0}.nums div:nth-child(n+3){border-top:1px solid var(--line)}}
 
-section{padding-block:104px 0}
-.head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:40px}
-@media (max-width:820px){.head{grid-template-columns:1fr}}
-.head h2{font-size:clamp(32px,4.6vw,60px);font-weight:900;font-stretch:115%;letter-spacing:-.025em;margin-top:12px}
-.head p{color:var(--muted);max-width:50ch}
+section{padding-block:120px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.sh h2{font-family:var(--f-serif);font-size:clamp(40px,6vw,76px);line-height:.95;letter-spacing:-.01em;margin-top:14px}
+.sh h2 em{color:var(--peri)}
+.sh p{color:var(--muted);max-width:44ch}
 
-/* case study */
-.case{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:16px;min-width:0}
-@media (max-width:900px){.case{grid-template-columns:1fr}}
+/* case studies */
+.case{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;padding:14px;border-radius:28px;border:1px solid var(--line);background:var(--glass)}
+.case + .case{margin-top:22px}
+.case.flip{grid-template-columns:1fr 1.15fr}
+.case.flip .gallery{order:2}
+@media (max-width:900px){.case,.case.flip{grid-template-columns:1fr}.case.flip .gallery{order:0}}
 .gallery{display:flex;flex-direction:column;gap:10px;min-width:0}
-.gallery .main{border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:var(--surface-2)}
-.gallery .main img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.gallery .main{border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:var(--bg-2)}
+.gallery .main img{width:100%;height:100%;object-fit:cover}
 .thumbs{display:flex;gap:8px}
-.thumbs button{flex:1;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;background:none;aspect-ratio:16/9;opacity:.6;max-width:140px}
-.thumbs button[aria-current="true"]{border-color:var(--accent);opacity:1}
+.thumbs button{width:92px;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;background:none;aspect-ratio:16/10;opacity:.45;transition:opacity .2s,border-color .2s}
+.thumbs button:hover{opacity:.8}
+.thumbs button[aria-current="true"]{opacity:1;border-color:var(--peri)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
-.case-body{padding:12px 10px 10px;display:flex;flex-direction:column;gap:18px;min-width:0}
-.case-body h3{font-size:clamp(26px,3vw,38px);font-weight:900;font-stretch:112%;letter-spacing:-.02em}
-.case-body .sub{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
-.case-body p{color:var(--muted)}
-.res{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.res div{border:1px solid var(--line);border-radius:14px;padding:14px}
-.res b{display:block;font-family:var(--f-display);font-weight:900;font-stretch:115%;font-size:30px;font-variant-numeric:tabular-nums;line-height:1.1}
-.res span{font-size:13px;color:var(--muted)}
-.did{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
-.did li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15px}
-.did li::before{content:"";width:10px;height:10px;margin-top:7px;border-radius:3px;background:var(--accent)}
-.case-foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
-.case + .case{margin-top:20px}
+.cb{padding:18px 14px 14px 4px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.case.flip .cb{padding:18px 4px 14px 14px}
+.cb .meta{display:flex;align-items:center;gap:12px}
+.cb .meta img{width:48px;height:48px;border-radius:13px;border:1px solid var(--line)}
+.cb h3{font-family:var(--f-serif);font-size:clamp(36px,4vw,54px);line-height:.95}
+.cb p{color:var(--muted)}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.res div{background:var(--bg-2);padding:14px 16px}
+.res b{display:block;font-family:var(--f-serif);font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}
+.res span{font-size:12.5px;color:var(--muted)}
+.did{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.did li{display:flex;gap:12px}
+.did li::before{content:"✦";color:var(--gold);font-size:12px;line-height:2}
+.cb .go{margin-top:auto}
 
-/* more work */
-.more{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+/* more */
+.more{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
 @media (max-width:980px){.more{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.more{grid-template-columns:1fr}}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .2s,border-color .2s}
-a.tile:hover{transform:translateY(-3px);border-color:var(--dim)}
-.tile .pic{aspect-ratio:16/9;background:var(--surface-2)}
-.tile .pic img{width:100%;height:100%;object-fit:cover}
-.tile .ph{aspect-ratio:16/9;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-stretch:120%;font-size:24px;color:#fff;letter-spacing:-.01em;padding:10px;text-align:center}
-.tile .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.tile .who{font-family:var(--f-mono);font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
-.tile h3{font-family:var(--f-body);font-size:16px;font-weight:700;line-height:1.3}
+.tile{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--glass);display:flex;flex-direction:column;text-decoration:none;transition:transform .25s,border-color .25s,background .25s}
+a.tile:hover{transform:translateY(-4px);border-color:var(--line-2);background:var(--glass-2)}
+.tile .pic{aspect-ratio:16/10;overflow:hidden;background:var(--bg-2)}
+.tile .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+a.tile:hover .pic img{transform:scale(1.05)}
+.tile .ph{aspect-ratio:16/10;display:grid;place-items:center;font-family:var(--f-serif);font-style:italic;font-size:34px;padding:12px;text-align:center}
+.tile .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tile h3{font-family:var(--f-serif);font-size:26px;line-height:1.05}
 .tile p{font-size:14px;color:var(--muted)}
-.tile .go{margin-top:auto;padding-top:6px;font-size:13px;font-weight:700;color:var(--accent)}
+.tile .go{margin-top:auto;padding-top:8px;font-size:13px;font-weight:600;color:var(--peri)}
+.note{font-size:13px;color:var(--dim);margin-top:18px}
 
-/* career chart */
-.chart-wrap{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px 22px 18px}
-.chart-scroll{overflow-x:auto;padding-bottom:6px}
-.chart{position:relative;min-width:720px;height:calc(var(--rows) * 46px + 34px)}
+/* career */
+.career{border:1px solid var(--line);border-radius:28px;background:var(--glass);padding:26px 26px 22px}
+.cscroll{overflow-x:auto;padding-bottom:6px}
+.chart{position:relative;min-width:720px;height:calc(var(--rows) * 50px + 34px)}
 .axis{position:absolute;left:0;right:0;bottom:0;height:26px;border-top:1px solid var(--line)}
-.axis span{position:absolute;top:6px;transform:translateX(-50%);font-family:var(--f-mono);font-size:11.5px;color:var(--dim)}
-.gridline{position:absolute;top:0;bottom:26px;width:1px;background:var(--line);opacity:.7}
-.job{position:absolute;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:600 12.5px var(--f-body);text-align:left;padding:0 10px;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:background .15s,color .15s,border-color .15s}
-.job:hover{border-color:var(--accent)}
-.job[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.job.now::after{content:"";position:absolute;right:8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--ok)}
-.detail{margin-top:20px;border-top:1px solid var(--line);padding-top:20px;display:grid;grid-template-columns:240px 1fr;gap:24px}
-@media (max-width:720px){.detail{grid-template-columns:1fr;gap:10px}}
-.detail .when{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
-.detail h3{font-family:var(--f-display);font-stretch:110%;font-size:24px;font-weight:800;margin-top:6px}
-.detail .title{color:var(--accent);font-weight:700;font-size:14px;margin-top:6px}
-.detail ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
-.detail ul b{color:var(--ink);font-weight:600}
-.hint{font-size:13px;color:var(--dim);margin-top:10px}
-
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media (max-width:900px){.skills{grid-template-columns:1fr}}
-.sk{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
-.sk h3{font-family:var(--f-body);font-size:17px;font-weight:700}
-.pills{display:flex;flex-wrap:wrap;gap:7px}
-.pill{font-size:13.5px;padding:6px 11px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
-.pill.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.edu{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-@media (max-width:620px){.edu{grid-template-columns:1fr}}
-.edu div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
-.edu b{display:block;font-size:17px}
-.edu span{color:var(--muted);font-size:14px}
+.axis span{position:absolute;top:7px;transform:translateX(-50%);font-family:var(--f-mono);font-size:11px;color:var(--dim)}
+.gl{position:absolute;top:0;bottom:26px;width:1px;background:var(--line)}
+.job{position:absolute;height:38px;border-radius:999px;border:1px solid var(--line-2);background:var(--glass-2);color:var(--ink);font:500 12.5px var(--f-body);text-align:left;padding:0 14px;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
+.job:hover{border-color:var(--peri)}
+.job[aria-pressed="true"]{background:var(--peri);border-color:var(--peri);color:#0b0f20;font-weight:600;box-shadow:0 0 30px -6px rgba(170,184,255,.7)}
+.job.now::after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--mint)}
+.detail{margin-top:24px;border-top:1px solid var(--line);padding-top:24px;display:grid;grid-template-columns:260px 1fr;gap:28px}
+@media (max-width:720px){.detail{grid-template-columns:1fr;gap:12px}}
+.detail .when{font-family:var(--f-mono);font-size:12.5px;color:var(--gold)}
+.detail h3{font-family:var(--f-serif);font-size:40px;line-height:1;margin-top:8px}
+.detail .title{color:var(--muted);font-size:14px;margin-top:8px}
+.detail ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;color:var(--muted)}
+.detail li{display:flex;gap:12px}
+.detail li::before{content:"✦";color:var(--gold);font-size:12px;line-height:2}
+.detail b{color:var(--ink);font-weight:600}
 
 /* approach */
-.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media (max-width:860px){.ways{grid-template-columns:1fr}}
-.way{padding:24px 24px 8px 0;display:flex;flex-direction:column;gap:10px}
-.way + .way{padding-left:24px;border-left:1px solid var(--line)}
-@media (max-width:860px){.way + .way{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
-.way h3{font-family:var(--f-body);font-size:19px;font-weight:700}
+.way{border:1px solid var(--line);border-radius:24px;padding:28px;background:var(--glass);display:flex;flex-direction:column;gap:12px}
+.way .n{font-family:var(--f-serif);font-style:italic;font-size:44px;color:var(--peri);line-height:1}
+.way h3{font-family:var(--f-serif);font-size:30px;line-height:1.05}
 .way p{color:var(--muted);font-size:15px}
 
+/* skills */
+.skills{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:16px}
+@media (max-width:900px){.skills{grid-template-columns:1fr}}
+.sk{border:1px solid var(--line);border-radius:24px;padding:26px;background:var(--glass);display:flex;flex-direction:column;gap:16px}
+.sk h3{font-family:var(--f-serif);font-size:30px;line-height:1}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:13.5px;padding:7px 13px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted)}
+.pill.on{color:var(--bg);background:var(--ink);border-color:var(--ink);font-weight:600}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media (max-width:620px){.edu{grid-template-columns:1fr}}
+.edu div{border:1px solid var(--line);border-radius:24px;padding:22px 26px;background:var(--glass)}
+.edu b{display:block;font-family:var(--f-serif);font-size:28px;font-weight:400;line-height:1.1;margin-top:8px}
+.edu span{color:var(--muted);font-size:14px}
+
 /* contact */
-.contact{margin-top:110px;background:var(--ink);color:var(--bg)}
-.contact .wrap{padding-block:84px 40px}
-.contact h2{font-size:clamp(38px,6.4vw,84px);font-weight:900;font-stretch:120%;letter-spacing:-.03em;max-width:13ch}
-.contact .lede{opacity:.72;margin-top:18px;max-width:50ch;font-size:17px}
-.crow{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;align-items:center}
-.addr{display:flex;align-items:center;gap:6px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:14px;padding:6px 6px 6px 16px;font-family:var(--f-mono);font-size:15px;max-width:100%;min-width:0}
-.addr span{user-select:all;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.addr button{flex:none;border:0;border-radius:9px;padding:9px 13px;background:var(--bg);color:var(--ink);font-weight:700;font-family:var(--f-body);font-size:13px;cursor:pointer}
-.contact a.out{color:var(--bg);text-decoration:none;font-weight:700;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:14px;padding:13px 18px}
-.contact a.out:hover{background:color-mix(in srgb,var(--bg) 10%,transparent)}
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:70px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--bg) 18%,transparent);font-family:var(--f-mono);font-size:12.5px;opacity:.6}
+.contact{padding-block:140px 40px;text-align:center}
+.contact h2{font-family:var(--f-serif);font-size:clamp(52px,9vw,128px);line-height:.92;letter-spacing:-.02em}
+.contact h2 em{color:var(--peri)}
+.contact .lede{color:var(--muted);margin:22px auto 0;max-width:48ch;font-size:17px}
+.mail{display:inline-flex;align-items:center;gap:8px;margin-top:38px;padding:8px 8px 8px 22px;border:1px solid var(--line-2);border-radius:999px;background:var(--glass);max-width:100%}
+.mail span{font-family:var(--f-mono);font-size:clamp(14px,1.8vw,17px);user-select:all;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.mail button{flex:none;border:0;border-radius:999px;padding:11px 18px;background:var(--peri);color:#0b0f20;font:600 14px var(--f-body);cursor:pointer}
+.mail button:hover{background:#c3ceff}
+.outs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+footer{margin-top:110px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--f-mono);font-size:12px;color:var(--dim)}
+
+/* entrance */
+@keyframes rise{from{opacity:.001;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero > .wrap > *{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .status{animation-delay:.05s}.hero h1{animation-delay:.12s}.hero .role{animation-delay:.22s}.hero .lede{animation-delay:.3s}.hero .cta{animation-delay:.38s}.hero .show{animation-delay:.5s}
 </style>
 </head>
 <body>
 
-<header class="bar" id="bar">
+<div class="nav">
   <div class="wrap">
-    <a class="mark" href="#top"><b>JA</b>Jibran Ali</a>
-    <nav class="links">
-      <a class="nav" href="#work">Work</a>
-      <a class="nav" href="#career">Career</a>
-      <a class="nav" href="#skills">Skills</a>
-      <a class="nav" href="#contact">Contact</a>
-      <a class="team" href="https://quillhq.github.io/" target="_blank" rel="noopener">Quill team ↗</a>
-      <button class="theme" id="theme" type="button" aria-label="Switch light or dark theme">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
-    </nav>
+    <div class="pill">
+      <a class="sig" href="#top">Jibran <em>Ali</em></a>
+      <nav>
+        <a class="m" href="#work">Work</a>
+        <a class="m" href="#career">Career</a>
+        <a class="m" href="#skills">Skills</a>
+        <a class="m" href="https://quillhq.github.io/" target="_blank" rel="noopener">Quill ↗</a>
+        <a class="hire" href="#contact">Contact</a>
+      </nav>
+    </div>
   </div>
-</header>
+</div>
 
 <main id="top">
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="avail"><i></i>Lead Gameplay Engineer at Denis Entertainment</span>
-        <h1>Muhammad <span>Jibran Ali</span></h1>
-        <p class="role">I lead teams that ship Roblox games for millions of players.</p>
-        <p class="lede">10+ years building and scaling multiplayer games on Roblox and Unity. I set the roadmap, architect the core systems and keep the live game healthy after launch. Past teams include Gamefam, Dubit, Super League and Cloudcade.</p>
-        <div class="cta">
-          <a class="btn primary" href="#work">See my work</a>
-          <a class="btn" href="#contact">Get in touch</a>
-        </div>
+  <header class="hero">
+    <div class="wrap">
+      <span class="status"><i></i>Now leading gameplay at Denis Entertainment</span>
+      <h1>Muhammad<br><em>Jibran Ali</em></h1>
+      <p class="role">Lead Gameplay Engineer · Roblox · Unity</p>
+      <p class="lede">I lead teams that ship multiplayer games for millions of players. Ten years of setting roadmaps, architecting core systems and keeping live games healthy long after launch.</p>
+      <div class="cta">
+        <a class="btn solid" href="#work">See my work</a>
+        <a class="btn" href="#contact">Get in touch</a>
       </div>
-      <article class="live" aria-label="Greedy Growers summary">
-        <div class="live-shot"><img src="img/greedy-growers.webp" alt="Greedy Growers key art"><span class="live-tag">Led development</span></div>
-        <div class="live-body">
-          <div class="live-head"><img src="img/icon-gg.webp" alt=""><div><b>Greedy Growers</b><span>Roblox tycoon simulation · 2026</span></div></div>
-          <div class="live-kpis">
-            <div><b>73K</b><span>peak CCU</span></div>
-            <div><b>106M</b><span>visits</span></div>
-            <div><b>97%</b><span>rating</span></div>
+
+      <div class="show">
+        <div class="show-frame">
+          <div class="show-inner">
+            <img src="img/greedy-growers.webp" alt="Greedy Growers key art">
+            <div class="show-cap">
+              <div><div class="k">Latest launch · led development</div><h2 style="margin-top:10px">Greedy Growers</h2></div>
+              <div class="show-stats">
+                <div><b>73K</b><span>peak players</span></div>
+                <div><b>106M</b><span>visits</span></div>
+                <div><b>97%</b><span>rating</span></div>
+              </div>
+            </div>
           </div>
         </div>
-      </article>
-    </div>
+      </div>
 
-    <div class="ticker">
-      <div class="wrap">
-        <div><b>10+</b><span>years making games</span></div>
-        <div><b data-count="73000">73,000</b><span>peak concurrent players</span></div>
-        <div><b>166M+</b><span>visits on my last two games</span></div>
-        <div><b>7</b><span>studios, 4 as a lead</span></div>
+      <div class="nums">
+        <div><b>10<sup>+</sup></b><span>years making games</span></div>
+        <div><b>73K</b><span>peak concurrent players</span></div>
+        <div><b>166M<sup>+</sup></b><span>visits on my last two games</span></div>
+        <div><b>7</b><span>studios, four as a lead</span></div>
       </div>
     </div>
-  </div>
+  </header>
 
   <section id="work">
     <div class="wrap">
-      <div class="head">
-        <div><div class="label">Selected work</div><h2>Games I've worked on</h2></div>
-        <p>Every game here belongs to its studio and publisher. Numbers come from Roblox as of November 2026.</p>
+      <div class="sh">
+        <div><div class="k">Selected work</div><h2>Games I've <em>worked on</em></h2></div>
+        <p>Every game here belongs to its studio and publisher. Player numbers come from Roblox, November 2026.</p>
       </div>
 
       <article class="case">
         <div class="gallery" data-gallery>
           <div class="main"><img src="img/greedy-growers.webp" alt="Greedy Growers screenshot"></div>
           <div class="thumbs">
-            <button type="button" aria-current="true" data-src="img/greedy-growers.webp" aria-label="Screenshot 1"><img src="img/greedy-growers.webp" alt=""></button>
-            <button type="button" data-src="img/gg-2.webp" aria-label="Screenshot 2"><img src="img/gg-2.webp" alt=""></button>
+            <button type="button" aria-current="true" data-src="img/greedy-growers.webp" aria-label="Show screenshot 1"><img src="img/greedy-growers.webp" alt=""></button>
+            <button type="button" data-src="img/gg-2.webp" aria-label="Show screenshot 2"><img src="img/gg-2.webp" alt=""></button>
           </div>
         </div>
-        <div class="case-body">
-          <div><div class="sub">Denis Entertainment · Lead Gameplay Engineer · 2026</div><h3 style="margin-top:8px">Greedy Growers</h3></div>
-          <p>A Roblox tycoon simulation where players grow, harvest and expand their farm. It reached 100 million visits within four months of launch.</p>
+        <div class="cb">
+          <div class="meta"><img src="img/icon-gg.webp" alt=""><div class="k">Denis Entertainment · 2026</div></div>
+          <h3>Greedy Growers</h3>
+          <p>A Roblox tycoon simulation where players grow, harvest and expand. It passed 100 million visits within four months of launch.</p>
           <div class="res">
             <div><b>73K</b><span>peak concurrent players</span></div>
             <div><b>106M+</b><span>visits</span></div>
             <div><b>97%</b><span>player rating</span></div>
-            <div><b>4 mo</b><span>from launch to 100M visits</span></div>
+            <div><b>4 months</b><span>launch to 100M visits</span></div>
           </div>
           <ul class="did">
             <li>Led development and set the technical roadmap</li>
@@ -279,21 +291,22 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin
             <li>Built live-ops tooling and analytics pipelines</li>
             <li>Ran sprint planning and shortened release cycles</li>
           </ul>
-          <div class="case-foot"><a class="btn primary" href="https://www.roblox.com/games/74102906764176" target="_blank" rel="noopener">Play on Roblox ↗</a></div>
+          <div class="go"><a class="btn solid" href="https://www.roblox.com/games/74102906764176" target="_blank" rel="noopener">Play on Roblox ↗</a></div>
         </div>
       </article>
 
-      <article class="case">
+      <article class="case flip">
         <div class="gallery" data-gallery>
           <div class="main"><img src="img/100-waves-later.webp" alt="100 Waves Later screenshot"></div>
           <div class="thumbs">
-            <button type="button" aria-current="true" data-src="img/100-waves-later.webp" aria-label="Screenshot 1"><img src="img/100-waves-later.webp" alt=""></button>
-            <button type="button" data-src="img/wl-2.webp" aria-label="Screenshot 2"><img src="img/wl-2.webp" alt=""></button>
-            <button type="button" data-src="img/wl-3.webp" aria-label="Screenshot 3"><img src="img/wl-3.webp" alt=""></button>
+            <button type="button" aria-current="true" data-src="img/100-waves-later.webp" aria-label="Show screenshot 1"><img src="img/100-waves-later.webp" alt=""></button>
+            <button type="button" data-src="img/wl-2.webp" aria-label="Show screenshot 2"><img src="img/wl-2.webp" alt=""></button>
+            <button type="button" data-src="img/wl-3.webp" aria-label="Show screenshot 3"><img src="img/wl-3.webp" alt=""></button>
           </div>
         </div>
-        <div class="case-body">
-          <div><div class="sub">Denis Entertainment · Gameplay · 2026</div><h3 style="margin-top:8px">100 Waves Later</h3></div>
+        <div class="cb">
+          <div class="meta"><img src="img/icon-wl.webp" alt=""><div class="k">Denis Entertainment · 2026</div></div>
+          <h3>100 Waves Later</h3>
           <p>A co-op zombie survival game where squads hold out through 100 escalating waves.</p>
           <div class="res">
             <div><b>60M+</b><span>visits</span></div>
@@ -305,26 +318,26 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin
             <li>Contributed gameplay systems</li>
             <li>Supported live-ops and the release cadence</li>
           </ul>
-          <div class="case-foot"><a class="btn primary" href="https://www.roblox.com/games/92371631484540" target="_blank" rel="noopener">Play on Roblox ↗</a></div>
+          <div class="go"><a class="btn solid" href="https://www.roblox.com/games/92371631484540" target="_blank" rel="noopener">Play on Roblox ↗</a></div>
         </div>
       </article>
 
       <div class="more">
         <a class="tile" href="https://www.roblox.com/games/16017695597" target="_blank" rel="noopener">
           <div class="pic"><img src="img/olympic-world.webp" alt="Olympic World" loading="lazy"></div>
-          <div class="body"><span class="who">Super League · Lead</span><h3>Olympic World</h3><p>Official Olympics experience of competitive sports mini-games.</p><span class="go">Play on Roblox ↗</span></div>
+          <div class="body"><span class="k">Super League</span><h3>Olympic World</h3><p>Official Olympics experience of competitive sports mini-games.</p><span class="go">Play on Roblox ↗</span></div>
         </a>
         <a class="tile" href="https://www.roblox.com/games/17756790122" target="_blank" rel="noopener">
           <div class="pic"><img src="img/google.webp" alt="Google Be Internet Awesome World" loading="lazy"></div>
-          <div class="body"><span class="who">Super League · Lead</span><h3>Google Be Internet Awesome</h3><p>Google's online-safety adventure, taught through mini-games.</p><span class="go">Play on Roblox ↗</span></div>
+          <div class="body"><span class="k">Super League</span><h3>Be Internet Awesome</h3><p>Google's online-safety adventure, taught through mini-games.</p><span class="go">Play on Roblox ↗</span></div>
         </a>
         <div class="tile">
-          <div class="ph" style="background:#1c2a52">NASCAR</div>
-          <div class="body"><span class="who">Dubit · Lead</span><h3>NASCAR on Roblox</h3><p>Branded racing experience. I led Roblox development and the cross-functional team.</p></div>
+          <div class="ph" style="background:radial-gradient(circle at 30% 30%,#24356e,#0c1122);color:var(--peri)">NASCAR</div>
+          <div class="body"><span class="k">Dubit</span><h3>NASCAR on Roblox</h3><p>Branded racing experience. Led Roblox development and the cross-functional team.</p></div>
         </div>
         <div class="tile">
-          <div class="ph" style="background:#6a3410">Shop Heroes</div>
-          <div class="body"><span class="who">Cloudcade · Team lead</span><h3>Shop Heroes</h3><p>Award-winning crafting and shop RPG on web, iOS, Android and Steam. Led the team in production and live-ops.</p></div>
+          <div class="ph" style="background:radial-gradient(circle at 30% 30%,#5a3a14,#120d08);color:var(--gold)">Shop Heroes</div>
+          <div class="body"><span class="k">Cloudcade</span><h3>Shop Heroes</h3><p>Award-winning crafting and shop RPG on web, iOS, Android and Steam. Team lead in production and live-ops.</p></div>
         </div>
       </div>
     </div>
@@ -332,12 +345,12 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin
 
   <section id="career">
     <div class="wrap">
-      <div class="head">
-        <div><div class="label">Career</div><h2>My career, drawn to scale</h2></div>
-        <p>Each bar is one role, sized by how long I was there. Pick a bar to see what I did.</p>
+      <div class="sh">
+        <div><div class="k">Career</div><h2>My path, <em>to scale</em></h2></div>
+        <p>Each bar is one role, as long as I was there. Pick one to see what I did.</p>
       </div>
-      <div class="chart-wrap">
-        <div class="chart-scroll"><div class="chart" id="chart" role="group" aria-label="Career timeline"></div></div>
+      <div class="career">
+        <div class="cscroll"><div class="chart" id="chart" role="group" aria-label="Career timeline"></div></div>
         <div class="detail" id="detail" aria-live="polite"></div>
       </div>
     </div>
@@ -345,65 +358,52 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin
 
   <section id="approach">
     <div class="wrap">
-      <div class="head">
-        <div><div class="label">How I lead</div><h2>What I bring to a team</h2></div>
-        <p>The same three things, whether the game is a brand-new launch or a live title with millions of players.</p>
+      <div class="sh">
+        <div><div class="k">How I lead</div><h2>What I bring to <em>a team</em></h2></div>
+        <p>The same three things, whether it's a brand-new launch or a live game with millions of players.</p>
       </div>
       <div class="ways">
-        <div class="way"><span class="label">Plan</span><h3>A roadmap the team believes in</h3><p>I set the technical direction, run sprint planning and cut release cycles so updates reach players faster.</p></div>
-        <div class="way"><span class="label">Build</span><h3>Systems that hold at scale</h3><p>Core gameplay, event systems and monetization, built to survive 70,000 players at once and still be easy to change.</p></div>
-        <div class="way"><span class="label">Run</span><h3>Live-ops driven by data</h3><p>Live-ops tooling and analytics pipelines, so every event and update is measured and the next one is better.</p></div>
+        <div class="way"><span class="n">i.</span><h3>A roadmap the team believes in</h3><p>I set the technical direction, run sprint planning and cut release cycles so updates reach players faster.</p></div>
+        <div class="way"><span class="n">ii.</span><h3>Systems that hold at scale</h3><p>Core gameplay, event systems and monetization, built to survive 70,000 players at once and still be easy to change.</p></div>
+        <div class="way"><span class="n">iii.</span><h3>Live-ops driven by data</h3><p>Live-ops tooling and analytics pipelines, so every event is measured and the next one is better.</p></div>
       </div>
     </div>
   </section>
 
   <section id="skills">
     <div class="wrap">
-      <div class="head">
-        <div><div class="label">Skills</div><h2>Tools of the trade</h2></div>
+      <div class="sh">
+        <div><div class="k">Skills</div><h2>Tools of <em>the trade</em></h2></div>
         <p>Three engines, one focus: multiplayer gameplay that players come back to.</p>
       </div>
       <div class="skills">
-        <div class="sk"><span class="label">Languages</span><h3>What I write</h3><div class="pills"><span class="pill main">Lua / Luau</span><span class="pill">C#</span><span class="pill">C++</span><span class="pill">Blueprints</span></div></div>
-        <div class="sk"><span class="label">Engines</span><h3>Where I build</h3><div class="pills"><span class="pill main">Roblox Studio</span><span class="pill">Unity</span><span class="pill">Unreal Engine</span></div></div>
-        <div class="sk"><span class="label">Expertise</span><h3>What I own</h3><div class="pills"><span class="pill main">Multiplayer systems</span><span class="pill">Live-ops tooling</span><span class="pill">Event systems</span><span class="pill">Monetization</span><span class="pill">Analytics</span><span class="pill">Tech leadership</span><span class="pill">Git</span><span class="pill">Agile</span></div></div>
+        <div class="sk"><span class="k">Languages</span><h3>What I write</h3><div class="pills"><span class="pill on">Lua / Luau</span><span class="pill">C#</span><span class="pill">C++</span><span class="pill">Blueprints</span></div></div>
+        <div class="sk"><span class="k">Engines</span><h3>Where I build</h3><div class="pills"><span class="pill on">Roblox Studio</span><span class="pill">Unity</span><span class="pill">Unreal Engine</span></div></div>
+        <div class="sk"><span class="k">Expertise</span><h3>What I own</h3><div class="pills"><span class="pill on">Multiplayer systems</span><span class="pill">Live-ops tooling</span><span class="pill">Event systems</span><span class="pill">Monetization</span><span class="pill">Analytics</span><span class="pill">Tech leadership</span><span class="pill">Git</span><span class="pill">Agile</span></div></div>
       </div>
       <div class="edu">
-        <div><span class="label">Masters</span><b style="margin-top:6px">MS Computer Science</b><span>LUMS</span></div>
-        <div><span class="label">Bachelors</span><b style="margin-top:6px">BS Computer Science</b><span>FAST-NU</span></div>
+        <div><span class="k">Masters</span><b>MS Computer Science</b><span>LUMS</span></div>
+        <div><span class="k">Bachelors</span><b>BS Computer Science</b><span>FAST-NU</span></div>
       </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="k">Contact</div>
+      <h2 style="margin-top:18px">Let's build<br>the <em>next big one.</em></h2>
+      <p class="lede">Open to lead and senior gameplay roles, and to game projects through my team, Quill.</p>
+      <div class="mail"><span>jibranali1994@gmail.com</span><button type="button" id="copy">Copy email</button></div>
+      <div class="outs">
+        <a class="btn" href="https://www.linkedin.com/in/jibranali1994/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://quillhq.github.io/" target="_blank" rel="noopener">Quill team ↗</a>
+      </div>
+      <footer><span>Muhammad Jibran Ali · Lead Gameplay Engineer</span><span>Lahore, Pakistan · Remote</span></footer>
     </div>
   </section>
 </main>
 
-<div class="contact" id="contact">
-  <div class="wrap">
-    <div class="label" style="color:inherit;opacity:.6">Contact</div>
-    <h2 style="margin-top:14px">Let's build the next big one.</h2>
-    <p class="lede">Open to lead and senior gameplay roles, and to game projects through my team, Quill.</p>
-    <div class="crow">
-      <div class="addr"><span>jibranali1994@gmail.com</span><button type="button" id="copy">Copy</button></div>
-      <a class="out" href="https://www.linkedin.com/in/jibranali1994/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="out" href="https://quillhq.github.io/" target="_blank" rel="noopener">Quill team ↗</a>
-    </div>
-    <footer><span>Muhammad Jibran Ali · Lead Gameplay Engineer</span><span>Lahore, Pakistan · Remote</span></footer>
-  </div>
-</div>
-
 <script>
-// theme toggle
-const root = document.documentElement;
-try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch (_) {}
-document.getElementById("theme").addEventListener("click", () => {
-  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  root.dataset.theme = dark ? "light" : "dark";
-  try { localStorage.setItem("theme", root.dataset.theme); } catch (_) {}
-});
-
-// sticky bar border
-const bar = document.getElementById("bar");
-addEventListener("scroll", () => bar.classList.toggle("scrolled", scrollY > 8), { passive: true });
-
 // galleries
 document.querySelectorAll("[data-gallery]").forEach(g => {
   const main = g.querySelector(".main img");
@@ -419,7 +419,7 @@ const copy = document.getElementById("copy");
 copy.addEventListener("click", () => {
   const span = copy.previousElementSibling;
   const select = () => { const r = document.createRange(); r.selectNodeContents(span); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = "Selected"; };
-  try { navigator.clipboard.writeText(span.textContent).then(() => { copy.textContent = "Copied"; setTimeout(() => copy.textContent = "Copy", 1500); }, select); } catch (_) { select(); }
+  try { navigator.clipboard.writeText(span.textContent).then(() => { copy.textContent = "Copied"; setTimeout(() => copy.textContent = "Copy email", 1500); }, select); } catch (_) { select(); }
 });
 
 // career chart, positioned by month
@@ -439,26 +439,23 @@ const JOBS = [
   { co:"Denis Entertainment", title:"Lead Gameplay Engineer", when:"Jan 2026 – Present", from:[2026,1], to:[2026,11], row:0, now:true,
     did:["Led <b>Greedy Growers</b>: 73K peak CCU, 100M+ visits and a 97% rating within four months","Contributed to <b>100 Waves Later</b>: 55M+ visits and a 98% rating","Set the technical roadmap and shortened release cycles","Architected core gameplay, live-ops tooling and analytics pipelines"] }
 ];
-const START = 2018, END = 2027, rows = 2;
+const START = 2018, END = 2027, ROWS = 2;
 const pos = ([y, m]) => ((y + (m - 1) / 12) - START) / (END - START) * 100;
 const chart = document.getElementById("chart");
-chart.style.setProperty("--rows", rows);
+chart.style.setProperty("--rows", ROWS);
 let html = "";
-for (let y = START; y <= END; y++) {
-  const x = (y - START) / (END - START) * 100;
-  html += `<div class="gridline" style="left:${x}%"></div>`;
-}
+for (let y = START; y <= END; y++) html += `<div class="gl" style="left:${(y - START) / (END - START) * 100}%"></div>`;
 html += `<div class="axis">${Array.from({ length: END - START + 1 }, (_, i) => `<span style="left:${i / (END - START) * 100}%">${START + i}</span>`).join("")}</div>`;
 JOBS.forEach((j, i) => {
   const l = pos(j.from), r = pos([j.to[0], j.to[1] + 1]);
-  html += `<button type="button" class="job${j.now ? " now" : ""}" data-i="${i}" aria-pressed="false" style="left:${l}%;width:calc(${r - l}% - 4px);top:${j.row * 46}px" title="${j.co} · ${j.when}">${j.co}</button>`;
+  html += `<button type="button" class="job${j.now ? " now" : ""}" data-i="${i}" aria-pressed="false" style="left:${l}%;width:calc(${r - l}% - 4px);top:${j.row * 50}px" title="${j.co} · ${j.when}">${j.co}</button>`;
 });
 chart.innerHTML = html;
 const detail = document.getElementById("detail");
 function pick(i) {
   const j = JOBS[i];
   chart.querySelectorAll(".job").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
-  detail.innerHTML = `<div><div class="when">${j.when}</div><h3>${j.co}</h3><div class="title">${j.title}</div></div><ul>${j.did.map(d => `<li>${d}</li>`).join("")}</ul>`;
+  detail.innerHTML = `<div><div class="when">${j.when}</div><h3>${j.co}</h3><div class="title">${j.title}</div></div><ul>${j.did.map(d => `<li><span>${d}</span></li>`).join("")}</ul>`;
 }
 chart.addEventListener("click", e => { const b = e.target.closest(".job"); if (b) pick(+b.dataset.i); });
 pick(JOBS.length - 1);
